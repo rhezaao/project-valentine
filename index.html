@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For Shafa Ndud</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600&family=Quicksand:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <audio id="bg-music" loop>
+        <source src="assets/music.mp3" type="audio/mpeg">
+    </audio>
+    <button id="mute-btn" class="audio-control">🎵</button>
+
+    <section id="section1">
+        <img src="assets/sticker-1.png" alt="Alexander Tiger" class="tiger-sticker fade-element">
+
+        <div class="fade-element">
+            <h1 class="greeting-title">Happy Valentine<br><span class="recipient-name">Shafa Ndud</span></h1>
+            <p class="subtitle">My safe place, my favorite person.</p>
+        </div>
+    </section>
+
+    <section id="section2">
+        <img src="assets/sticker-2.png" alt="Alexander Tiger" class="tiger-sticker fade-element">
+
+        <div class="fade-element">
+            <h2 class="proposal-text">Will you be my<br>Valentine?</h2>
+            <button class="yes-btn" onclick="sayYes()">Yes ❤️</button>
+        </div>
+    </section>
+
+    <section id="section3">
+        <img src="assets/sticker-3.png" alt="Alexander Tiger" class="tiger-sticker fade-element">
+
+        <div class="photo-frame fade-element">
+            <img src="assets/photocard.png" alt="Us" class="photo-img">
+            <div class="photo-meta">
+                <span class="photo-date">February 06, 2026</span>
+                <span class="photo-caption">Look how far we've come... Literally. 804 km..</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="section4">
+        <img src="assets/sticker-4.png" alt="Alexander Tiger" class="tiger-sticker fade-element">
+
+        <div class="envelope-wrapper fade-element" id="envelope-anim">
+            <div class="envelope">
+                <div class="flap"></div>
+            </div>
+            <div class="letter-paper">
+                <div class="letter-text">
+                    <p>Dear Shafa,</p>
+                    <p>I’m sorry I can’t be there to give you a real gift in person, so I built this to reach you across
+                        the 804 km between us.</p>
+                    <p>I love you, not just today, but every single day. I know I have a lot of growing to do, but for
+                        you, I will always try my best to be the man you deserve.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

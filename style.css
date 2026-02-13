@@ -1,0 +1,351 @@
+/* --- RESET & BASICS --- */
+:root {
+    --bg-color: #FFF5EE;
+    /* Seashell */
+    --gradient-start: #fff3e6;
+    --gradient-end: #ffe0d6;
+    --text-main: #5d4037;
+    --text-light: #8d6e63;
+    --accent: #f29f5c;
+    --font-head: 'Dancing Script', cursive;
+    --font-body: 'Quicksand', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    background: linear-gradient(180deg, var(--gradient-start) 0%, var(--gradient-end) 100%);
+    color: var(--text-main);
+    font-family: var(--font-body);
+    overflow-x: hidden;
+    min-height: 100dvh;
+    /* Dynamic viewport for iPhone 15 */
+}
+
+/* --- TYPOGRAPHY --- */
+h1,
+h2,
+h3 {
+    font-family: var(--font-head);
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    font-weight: 400;
+    color: var(--text-main);
+}
+
+/* --- ANIMATIONS --- */
+.fade-element {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 1.5s ease-out, transform 1.5s ease-out;
+}
+
+.fade-element.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* --- AUDIO CONTROL --- */
+.audio-control {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(5px);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(93, 64, 55, 0.1);
+    border: none;
+    color: var(--text-main);
+    font-size: 14px;
+}
+
+/* --- LAYOUT UTILS --- */
+section {
+    min-height: 100dvh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+    text-align: center;
+    position: relative;
+}
+
+/* TIGER STICKER (Repeated in every section) */
+.tiger-sticker {
+    position: absolute;
+    width: 70px;
+    /* Small and sticker-like */
+    height: auto;
+    opacity: 0.85;
+    z-index: 10;
+    pointer-events: none;
+}
+
+/* Positioning variations for natural feel */
+#section1 .tiger-sticker {
+    bottom: 15%;
+    right: 10%;
+    transform: rotate(5deg);
+}
+
+#section2 .tiger-sticker {
+    top: 15%;
+    left: 10%;
+    transform: rotate(-5deg);
+}
+
+#section3 .tiger-sticker {
+    bottom: 10%;
+    left: 8%;
+    transform: rotate(3deg);
+}
+
+#section4 .tiger-sticker {
+    top: 10%;
+    right: 8%;
+    transform: rotate(-3deg);
+}
+
+/* --- SECTION 1: GREETING --- */
+.greeting-title {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+    color: var(--text-main);
+}
+
+.recipient-name {
+    display: block;
+    font-size: 2.8rem;
+    margin-top: 0.5rem;
+    color: var(--accent);
+}
+
+.subtitle {
+    font-size: 1rem;
+    color: var(--text-light);
+    letter-spacing: 1px;
+    margin-top: 1rem;
+}
+
+/* --- SECTION 2: PROPOSAL --- */
+.proposal-text {
+    font-size: 2.5rem;
+    margin-bottom: 2.5rem;
+}
+
+.yes-btn {
+    background: #fff;
+    color: var(--text-main);
+    border: 1px solid var(--accent);
+    padding: 12px 36px;
+    font-family: var(--font-body);
+    font-size: 1.1rem;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    box-shadow: 0 4px 15px rgba(216, 134, 123, 0.15);
+}
+
+.yes-btn:active {
+    transform: scale(0.95);
+    background: var(--accent);
+    color: white;
+}
+
+.heart-pop {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    font-size: 5rem;
+    color: var(--accent);
+    pointer-events: none;
+    z-index: 50;
+    transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    opacity: 0;
+}
+
+.heart-pop.active {
+    transform: translate(-50%, -50%) scale(1.5);
+    opacity: 1;
+}
+
+/* --- SECTION 3: PHOTO CARD --- */
+.photo-frame {
+    background: white;
+    padding: 15px 15px 30px 15px;
+    box-shadow: 0 10px 30px rgba(93, 64, 55, 0.08);
+    transform: rotate(-2deg);
+    max-width: 320px;
+    width: 100%;
+    border-radius: 2px;
+}
+
+.photo-img {
+    width: 100%;
+    height: auto;
+    border-radius: 2px;
+    display: block;
+    aspect-ratio: 3/4;
+    object-fit: cover;
+    background-color: #eee;
+}
+
+.photo-meta {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.photo-date {
+    font-size: 0.8rem;
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.photo-caption {
+    font-family: var(--font-head);
+    font-size: 1.5rem;
+    color: var(--text-main);
+}
+
+/* --- SECTION 4: LETTER --- */
+.envelope-wrapper {
+    position: relative;
+    width: 300px;
+    height: 200px;
+    /* Initial closed height */
+    margin-top: 50px;
+    perspective: 1000px;
+}
+
+.envelope {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: #f0e6dd;
+    border-radius: 5px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    z-index: 5;
+    transition: transform 1s ease;
+}
+
+/* The decorative lines on envelope */
+.envelope::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 0 150px 100px 150px;
+    /* Creates the triangle flaps */
+    border-color: transparent transparent #e6dace transparent;
+    z-index: 6;
+    border-radius: 0 0 5px 5px;
+}
+
+/* The top flap */
+.flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 110px 150px 0 150px;
+    border-color: #dcbfa8 transparent transparent transparent;
+    z-index: 7;
+    transform-origin: top;
+    transition: transform 0.8s 0.5s ease;
+    border-radius: 5px 5px 0 0;
+}
+
+/* The Paper */
+.letter-paper {
+    position: absolute;
+    top: 10px;
+    left: 15px;
+    width: 270px;
+    background: #fff;
+    padding: 20px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    transition: transform 1s 1.2s ease, opacity 1s 1.2s ease;
+    z-index: 4;
+    /* Starts behind envelope front */
+    opacity: 0;
+    transform: translateY(0);
+    border-radius: 2px;
+}
+
+.letter-text {
+    font-family: var(--font-head);
+    font-size: 1.2rem;
+    line-height: 1.5;
+    color: var(--text-main);
+    text-align: left;
+}
+
+.letter-text p {
+    margin-bottom: 12px;
+    font-family: var(--font-head);
+    /* Handwriting font */
+}
+
+/* Animation State for Letter */
+.envelope-wrapper.open .flap {
+    transform: rotateX(180deg);
+    z-index: 3;
+}
+
+.envelope-wrapper.open .letter-paper {
+    opacity: 1;
+    transform: translateY(-140px);
+    /* Slides up */
+    z-index: 8;
+    /* Comes to front */
+}
+
+/* --- DYNAMIC HEARTS --- */
+.floating-heart {
+    position: fixed;
+    bottom: -50px;
+    z-index: 1000;
+    pointer-events: none;
+    animation: floatUp 5s ease-in forwards;
+    filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.1));
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0deg) scale(0.5);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-110vh) rotate(360deg) scale(1.2);
+        opacity: 0;
+    }
+}
